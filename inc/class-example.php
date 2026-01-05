@@ -2,15 +2,15 @@
 /**
  * Figuren_Theater ...
  *
- * @package figuren-theater/project_urlname
+ * @package figuren-theater/shadow-context-provider
  */
 
-namespace Figuren_Theater\project_name;
+namespace Figuren_Theater\shadow_context_provider;
 
 /**
  * Figuren_Theater ...
  *
- * @package figuren-theater/project_urlname
+ * @package figuren-theater/shadow-context-provider
  */
 class Example {
 

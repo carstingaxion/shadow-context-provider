@@ -2,7 +2,7 @@
 /**
  * Tests for plugin.php.
  *
- * @package project_name
+ * @package shadow_context_provider
  */
 
 use Yoast\WPTestUtils\WPIntegration\TestCase;
@@ -16,9 +16,9 @@ class Test_Plugin extends TestCase {
 	 * Test bootstrap.
 	 */
 	public function test_bootstrap() {
-		$this->assertTrue( defined( 'project_name_VERSION' ) );
-		$this->assertTrue( defined( 'project_name_PLUGIN_FILE' ) );
-		$this->assertTrue( defined( 'project_name_PLUGIN_DIR' ) );
+		$this->assertTrue( defined( 'shadow_context_provider_VERSION' ) );
+		$this->assertTrue( defined( 'shadow_context_provider_PLUGIN_FILE' ) );
+		$this->assertTrue( defined( 'shadow_context_provider_PLUGIN_DIR' ) );
 
 		// $this->assertTrue( class_exists( 'WP_Web_App_Manifest' ) );
 		// $this->assertTrue( class_exists( 'WP_Service_Workers' ) );

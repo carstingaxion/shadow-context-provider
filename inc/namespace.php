@@ -1,11 +1,11 @@
 <?php
 /**
- * Figuren_Theater project_name.
+ * Figuren_Theater shadow_context_provider.
  *
- * @package figuren-theater/project_urlname
+ * @package figuren-theater/shadow-context-provider
  */
 
-namespace Figuren_Theater\project_name;
+namespace Figuren_Theater\shadow_context_provider;
 
 use Altis;
 
@@ -24,9 +24,9 @@ function register() :void {
 	];
 
 	Altis\register_module(
-		'project_urlname',
+		'shadow-context-provider',
 		DIRECTORY,
-		'project_name',
+		'shadow_context_provider',
 		$options,
 		__NAMESPACE__ . '\\bootstrap'
 	);
