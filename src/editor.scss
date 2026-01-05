@@ -1,0 +1,56 @@
+/**
+ * Shadow Context Provider Block Editor Styles
+ *
+ * Minimal visual indicator in the editor.
+ * Uses BEM (Block Element Modifier) naming conventions.
+ *
+ * @since 0.1.0
+ * @package ShadowContextProvider
+ */
+
+.shadow-context-provider {
+	position: relative;
+	margin: 1em 0;
+	padding: 0;
+	border: 1px dashed rgba(0, 0, 0, 0.1);
+	border-radius: 2px;
+	background: rgba(0, 0, 0, 0.01);
+	/* Ensure block is selectable */
+	display: block;
+	min-height: 100px;
+
+	&__header {
+		position: relative;
+		height: 20px;
+		pointer-events: auto;
+	}
+
+	&__label {
+		position: absolute;
+		top: -10px;
+		left: 8px;
+		background: #fff;
+		padding: 0 6px;
+		font-size: 11px;
+		font-weight: 500;
+		color: rgba(0, 0, 0, 0.4);
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		z-index: 1;
+	}
+
+	&__notice {
+		margin: 1em;
+		margin-bottom: 0;
+
+		.components-notice__content {
+			margin: 0;
+			font-size: 13px;
+		}
+	}
+
+	&__content {
+		padding: 1.5em 1em 1em;
+		min-height: 60px;
+	}
+}

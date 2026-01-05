@@ -1,0 +1,21 @@
+/**
+ * Shadow Context Provider Block Frontend Styles
+ *
+ * Zero-spacing magic frame - no visual footprint.
+ * Uses BEM (Block Element Modifier) naming conventions.
+ *
+ * @since 0.1.0
+ * @package ShadowContextProvider
+ */
+
+.wp-block-carstingaxion-shadow-context-provider,
+.shadow-context-provider {
+	display: contents;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	&__inner {
+		display: contents;
+	}
+}

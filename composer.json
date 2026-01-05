@@ -1,12 +1,11 @@
 {
-    "name": "figuren-theater/shadow-context-provider",
-    "description": "... like the figuren.theater WordPress Multisite network.",
+    "name": "carstingaxion/shadow-context-provider",
+    "description": "A context provider block that enables cross-context querying between posts and terms.",
     "license": "GPL-3.0+",
-    "type": "wordpress-muplugin",
+    "type": "wordpress-plugin",
     "keywords": [
         "wordpress",
-        "wordpress-plugin",
-        "wordpress-muplugin"
+        "wordpress-plugin"
     ],
     "authors": [
         {
@@ -23,8 +22,8 @@
     "homepage": "https://websites.fuer.figuren.theater",
     "support": {
         "email": "info@figuren.theater",
-        "issues": "https://github.com/figuren-theater/shadow-context-provider/issues",
-        "source": "https://github.com/figuren-theater/shadow-context-provider"
+        "issues": "https://github.com/carstingaxion/shadow-context-provider/issues",
+        "source": "https://github.com/carstingaxion/shadow-context-provider"
     },
     "require-dev": {
         "figuren-theater/code-quality": "*"
@@ -35,14 +34,6 @@
             "url": "https://wpackagist.org"
         }
     ],
-    "autoload": {
-        "classmap": [
-            "inc/"
-        ],
-        "files": [
-            "inc/namespace.php"
-        ]
-    },
     "config": {
         "allow-plugins": {
             "composer/installers": true,

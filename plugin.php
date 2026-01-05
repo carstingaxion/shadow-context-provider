@@ -1,30 +1,91 @@
 <?php
 /**
- * Register the shadow-context-provider module to altis
+ * Plugin Name:       Shadow Context Provider
+ * Description:       A context provider block that enables cross-context querying between posts and terms.
+ * Version:           0.1.0
+ * Requires at least: 6.1
+ * Requires PHP:      7.4
+ * Author:            carstenbach & WordPress Telex
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       shadow-context-provider
  *
- * @package           figuren-theater/shadow-context-provider
- * @author            figuren.theater
- * @copyright         2023 figuren.theater
- * @license           GPL-3.0+
- *
- * @wordpress-plugin
- * Plugin Name:       figuren.theater | shadow_context_provider
- * Plugin URI:        https://github.com/figuren-theater/shadow-context-provider
- * Description:       ... like the figuren.theater WordPress Multisite network.
- * Version:           0.1.0-alpha
- * Requires at least: 6.0
- * Requires PHP:      7.1
- * Author:            figuren.theater
- * Author URI:        https://figuren.theater
- * Text Domain:       figurentheater
- * Domain Path:       /languages
- * License:           GPL-3.0+
- * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
- * Update URI:        https://github.com/figuren-theater/shadow-context-provider
+ * @package ShadowContextProvider
  */
 
-namespace Figuren_Theater\shadow_context_provider;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-const DIRECTORY = __DIR__;
+if ( ! class_exists( 'Shadow_Context_Provider_Block' ) ) {
+	/**
+	 * Shadow Context Provider Block Class
+	 *
+	 * Implements the Singleton pattern to handle block registration.
+	 *
+	 * @since 0.1.0
+	 */
+	final class Shadow_Context_Provider_Block {
+		/**
+		 * The single instance of the class.
+		 *
+		 * @since 0.1.0
+		 * @var Shadow_Context_Provider_Block|null
+		 */
+		private static ?Shadow_Context_Provider_Block $instance = null;
 
-add_action( 'altis.modules.init', __NAMESPACE__ . '\\register' );
+		/**
+		 * Get the singleton instance of the class.
+		 *
+		 * @since 0.1.0
+		 * @return Shadow_Context_Provider_Block The singleton instance.
+		 */
+		public static function get_instance(): Shadow_Context_Provider_Block {
+			if ( null === self::$instance ) {
+				self::$instance = new self();
+			}
+			return self::$instance;
+		}
+
+		/**
+		 * Private constructor to prevent direct instantiation.
+		 *
+		 * @since 0.1.0
+		 */
+		private function __construct() {
+			add_action( 'init', array( $this, 'register_block' ) );
+		}
+
+		/**
+		 * Prevent cloning of the instance.
+		 *
+		 * @since 0.1.0
+		 * @return void
+		 */
+		private function __clone(): void {}
+
+		/**
+		 * Prevent unserializing of the instance.
+		 *
+		 * @since 0.1.0
+		 * @return void
+		 * @throws Exception When attempting to unserialize.
+		 */
+		public function __wakeup(): void {
+			throw new \Exception( 'Cannot unserialize singleton' );
+		}
+
+		/**
+		 * Register the Shadow Context Provider block type.
+		 *
+		 * @since 0.1.0
+		 * @return void
+		 */
+		public function register_block(): void {
+			register_block_type( __DIR__ . '/build/' );
+		}
+	}
+}
+
+// Initialize the block singleton.
+Shadow_Context_Provider_Block::get_instance();
